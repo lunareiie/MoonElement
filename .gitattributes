@@ -1,0 +1,3 @@
+app/src/**/ic_launcher* merge=ours
+**/sc_logo_atom.png merge=ours
+**/ic_notification*.xml merge=ours
