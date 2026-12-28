@@ -75,6 +75,13 @@ import io.element.android.libraries.push.api.battery.BatteryOptimizationEvent
 import io.element.android.libraries.ui.strings.CommonStrings
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalLayoutDirection
 
 @Composable
 fun RoomListContentView(
@@ -298,6 +305,15 @@ private fun RoomsViewList(
         eventSink(RoomListEvent.UpdateVisibleRange(roomsRange))
     }
     val coroutineScope = rememberCoroutineScope()
+    var spaceBarHeight by remember { mutableIntStateOf(0) }
+    val layoutDirection = LocalLayoutDirection.current
+    val spaceBarHeightDp = with(LocalDensity.current) { spaceBarHeight.toDp() }
+    val listPadding = PaddingValues(
+        start = contentPadding.calculateStartPadding(layoutDirection),
+        top = contentPadding.calculateTopPadding(),
+        end = contentPadding.calculateEndPadding(layoutDirection),
+        bottom = contentPadding.calculateBottomPadding() + spaceBarHeightDp,
+    )
     SpacesPager(
         homeState = homeState,
         lazyListState = lazyListState,
@@ -311,13 +327,16 @@ private fun RoomsViewList(
         onUpstreamSpaceClick = onUpstreamSpaceClick,
         onCreateSpaceClick = onCreateSpaceClick,
         onExploreClick = onExploreSpaceClick,
-        onMeasureSpaceBarHeight = onMeasureSpaceBarHeight,
+        onMeasureSpaceBarHeight = {
+            spaceBarHeight = it
+            onMeasureSpaceBarHeight(it)
+        },
         modifier = modifier,
     ) { modifier ->
     LazyColumn(
         state = lazyListState,
         modifier = modifier,
-        contentPadding = contentPadding,
+        contentPadding = listPadding,
     ) {
         // The banner slot is always the first item of the list, even when there is no banner to display,
         // so that the rooms keep the same index when a banner is added or removed. Since the rooms do not
@@ -464,6 +483,7 @@ private fun RoomListBannerView(
         )
     }
 }
+
 
 @Composable
 private fun EmptyViewForFilterStates(

@@ -96,6 +96,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.zIndex
+import androidx.compose.ui.layout.layout
 
 
 @Composable
@@ -160,6 +161,7 @@ private fun ColumnScope.SpacesPager(
     onCreateSpaceClick: () -> Unit,
     onExploreClick: () -> Unit,
     onMeasureSpaceBarHeight: (Int) -> Unit,
+    barsBelowHeight: Int = 0,
     content: @Composable (Modifier) -> Unit,
 ) {
     val selectedSpaceIndex = if (spaceSelection.isEmpty()) {
@@ -197,6 +199,7 @@ private fun ColumnScope.SpacesPager(
         val safeSpace = spacesList[selectedSpaceIndex] as? SpaceListDataSource.SpaceHierarchyItem
         if (safeSpace != null) {
             SpacesPager(
+                barsBelowHeight = barsBelowHeight + thisSpaceBarHeight.intValue,
                 homeState = homeState,
                 lazyListState = lazyListState,
                 spacesList = safeSpace.spaces,
@@ -235,6 +238,7 @@ private fun ColumnScope.SpacesPager(
             Box(
                 Modifier
                     .weight(1f, fill = true)
+                    .extendUnderBars(barsBelowHeight + thisSpaceBarHeight.intValue)
                     .draggable(
                         orientation = Orientation.Horizontal,
                         enabled = spacesList.isNotEmpty(),
@@ -297,7 +301,7 @@ private fun ColumnScope.SpacesPager(
                 }
             }
         } else {
-            Box(Modifier.weight(1f, fill = true)) {
+            Box(Modifier.weight(1f, fill = true).extendUnderBars(barsBelowHeight + thisSpaceBarHeight.intValue)) {
                 content(Modifier.fillMaxWidth())
             }
         }
@@ -646,6 +650,13 @@ private fun UnreadCountBox(unreadCounts: SpaceUnreadCountsDataSource.SpaceUnread
                 .offset(-offset, -offset)
                 .align(Alignment.TopStart))
     }
+}
+
+// Makes the list taller so it draws behind the pill
+private fun Modifier.extendUnderBars(extra: Int) = layout { measurable, constraints ->
+    val height = constraints.maxHeight + extra
+    val placeable = measurable.measure(constraints.copy(minHeight = height, maxHeight = height))
+    layout(placeable.width, constraints.maxHeight) { placeable.place(0, 0) }
 }
 
 @Composable
