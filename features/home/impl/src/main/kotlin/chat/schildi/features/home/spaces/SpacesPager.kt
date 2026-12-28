@@ -91,6 +91,7 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
@@ -162,6 +163,7 @@ private fun ColumnScope.SpacesPager(
     onExploreClick: () -> Unit,
     onMeasureSpaceBarHeight: (Int) -> Unit,
     barsBelowHeight: Int = 0,
+    isRootBar: Boolean = true,
     content: @Composable (Modifier) -> Unit,
 ) {
     val selectedSpaceIndex = if (spaceSelection.isEmpty()) {
@@ -200,6 +202,7 @@ private fun ColumnScope.SpacesPager(
         if (safeSpace != null) {
             SpacesPager(
                 barsBelowHeight = barsBelowHeight + thisSpaceBarHeight.intValue,
+                isRootBar = false,
                 homeState = homeState,
                 lazyListState = lazyListState,
                 spacesList = safeSpace.spaces,
@@ -341,6 +344,7 @@ private fun ColumnScope.SpacesPager(
                 thisSpaceBarHeight.intValue = it.size.height
                 onSpaceBarHeightUpdate()
             }
+            .then(if (isRootBar) Modifier.navigationBarsPadding() else Modifier)
             .padding(horizontal = 12.dp, vertical = 6.dp)
             .shadow(elevation = 6.dp, shape = CircleShape)
             .clip(CircleShape)

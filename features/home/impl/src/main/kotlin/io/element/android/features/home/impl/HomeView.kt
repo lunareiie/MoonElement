@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.FabPosition
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
@@ -36,9 +35,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -51,7 +47,6 @@ import androidx.compose.ui.zIndex
 import chat.schildi.lib.compose.thenIf
 import chat.schildi.lib.preferences.ScPrefs
 import chat.schildi.lib.preferences.value
-import chat.schildi.theme.ScTheme
 import io.element.android.compound.theme.ElementTheme
 import io.element.android.compound.tokens.generated.CompoundIcons
 import io.element.android.features.home.impl.components.HomeTopBar
@@ -260,7 +255,12 @@ private fun HomeScaffold(
         floatingActionButton = {
             if (ScPrefs.SPACE_NAV.value()) {
                 if (ScPrefs.SNC_FAB.value()) {
-                    HomeFloatingActionButton(spaceBarHeight, onStartChatClick, CommonStrings.action_create_room, Modifier.navigationBarsPadding())
+                    HomeFloatingActionButton(
+                        spaceBarHeight,
+                        onStartChatClick,
+                        CommonStrings.action_create_room,
+                        if (spaceBarHeight > 0) Modifier else Modifier.navigationBarsPadding(),
+                    )
                 }
                 return@Scaffold
             }
@@ -309,7 +309,7 @@ private fun HomeScaffold(
                 start = padding.calculateStartPadding(LocalLayoutDirection.current),
                 end = padding.calculateEndPadding(LocalLayoutDirection.current),
                 // Remove these two lines once https://issuetracker.google.com/issues/436432313 has been fixed
-                bottom = if (ScPrefs.SPACE_NAV.value()) lazyColumnContentPadding.calculateBottomPadding() else padding.calculateBottomPadding(),
+                bottom = if (ScPrefs.SPACE_NAV.value()) 0.dp else padding.calculateBottomPadding(),
                 top = padding.calculateTopPadding()
             )
             val contentPadding = PaddingValues(
@@ -317,20 +317,9 @@ private fun HomeScaffold(
             )
             // The nested scroll connection is set on the content and not on the Scaffold, else the top bar would
             // consume the scroll events of its own content.
-            // With the space bar at the bottom, continue its color behind the navigation bar
-            val navigationBarInsets = WindowInsets.navigationBars
-            val spaceBarColor = ScTheme.exposures.spaceBarBg ?: MaterialTheme.colorScheme.surface
-            val showsSpaceBar = state.currentHomeNavigationBarItem == HomeNavigationBarItem.Chats &&
-                ScPrefs.SPACE_NAV.value() && spaceBarHeight > 0
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .drawBehind {
-                        if (showsSpaceBar) {
-                            val height = navigationBarInsets.getBottom(this).toFloat()
-                            drawRect(spaceBarColor, topLeft = Offset(0f, size.height - height), size = Size(size.width, height))
-                        }
-                    }
                     .nestedScroll(scrollBehavior.nestedScrollConnection)
             ) {
                 when (state.currentHomeNavigationBarItem) {
@@ -353,7 +342,7 @@ private fun HomeScaffold(
                             onConfirmRecoveryKeyClick = onConfirmRecoveryKeyClick,
                             onRoomClick = ::onRoomClick,
                             onCreateRoomClick = onStartChatClick,
-                            contentPadding = lazyColumnContentPadding + contentPadding,
+                            contentPadding = if (ScPrefs.SPACE_NAV.value() && spaceBarHeight > 0) contentPadding else lazyColumnContentPadding + contentPadding,
                             modifier = Modifier
                                 .padding(outerPadding)
                                 .consumeWindowInsets(outerPadding)

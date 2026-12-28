@@ -1,0 +1,43 @@
+name: Upstream merge check
+
+on:
+  schedule:
+    - cron: "0 2 * * 1" # Mondays, 10:00 Singapore time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  merge-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: deep-violet
+          fetch-depth: 0
+
+      - name: Try merging SchildiChat into deep-violet
+        run: |
+          set -euo pipefail
+          git config user.name "merge-check"
+          git config user.email "merge-check@users.noreply.github.com"
+          git config merge.ours.driver true
+
+          git fetch --no-tags https://github.com/SchildiChat/schildichat-android-next.git main
+          new=$(git rev-list --count HEAD..FETCH_HEAD)
+          if [ "$new" -eq 0 ]; then
+            echo "Already up to date." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "$new new commits upstream." | tee -a "$GITHUB_STEP_SUMMARY"
+
+          if git merge --no-commit --no-ff FETCH_HEAD; then
+            echo "They merge cleanly. Merge locally and build when ready." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "Conflicts in:"
+              git diff --name-only --diff-filter=U | sed 's/^/- /'
+            } | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
