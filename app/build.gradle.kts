@@ -241,19 +241,19 @@ android {
             applicationId = "chat.schildi.android"
             isDefault = true
             resValue("string", "sc_app_name", "Element Moon")
-            resValue("string", "sc_app_name_launcher", "Element Moon")
+            resValue("string", "sc_app_name_launcher", "Elemoon")
         }
         create("beta") {
             dimension = "sc-variant"
             applicationId = "chat.schildi.next"
             resValue("string", "sc_app_name", "Element Moon (Beta)")
-            resValue("string", "sc_app_name_launcher", "Element Moon β")
+            resValue("string", "sc_app_name_launcher", "Elemoon β")
         }
         create("internal") {
             dimension = "sc-variant"
             applicationId = "chat.schildi.next.internal"
             resValue("string", "sc_app_name", "Element Moon")
-            resValue("string", "sc_app_name_launcher", "Element Moon")
+            resValue("string", "sc_app_name_launcher", "Elemoon")
         }
     }
     // Build types to override some more upstream values

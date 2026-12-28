@@ -159,6 +159,7 @@ fun ScTheme(
         unreadIndicatorLine = dyn.primary,
         mentionBg = dyn.primaryContainer,
         mentionFg = dyn.onPrimaryContainer,
+        messageHighlightBg = dyn.primary.copy(alpha = 0.5f),
     )
 
     val darkCompound = when {
@@ -187,6 +188,7 @@ fun ScTheme(
             bgAccentHovered = dyn.primary,
             bgAccentPressed = dyn.primary,
             borderAccentPrimary = dyn.primary,
+            borderAccentSubtle = dyn.primary,
         )
     }
 

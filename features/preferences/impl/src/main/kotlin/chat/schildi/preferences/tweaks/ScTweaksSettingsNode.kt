@@ -36,6 +36,7 @@ import io.element.android.libraries.architecture.inputs
 import io.element.android.libraries.di.SessionScope
 import io.element.android.libraries.di.annotations.SessionCoroutineScope
 import io.element.android.libraries.preferences.api.store.AppPreferencesStore
+import io.element.android.libraries.preferences.api.store.PreferenceDataStoreFactory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -47,6 +48,7 @@ class ScTweaksSettingsNode(
     @Assisted plugins: List<Plugin>,
     presenterFactory: ScTweaksSettingsPresenter.Factory,
     private val appPreferencesStore: AppPreferencesStore,
+    preferenceDataStoreFactory: PreferenceDataStoreFactory,
     private val scPreferencesStore: ScPreferencesStore,
     @SessionCoroutineScope
     private val sessionCoroutineScope: CoroutineScope,
@@ -60,6 +62,9 @@ class ScTweaksSettingsNode(
         fun navigateToScTweaks(scPrefScreen: ScPrefScreen)
     }
 
+    // Same instance that AppPreferencesStore uses
+    private val appDataStore = preferenceDataStoreFactory.create("elementx_preferences")
+
     private val prefScreen = inputs<Inputs>().prefScreen
     val presenter = presenterFactory.create(prefScreen)
 
@@ -72,6 +77,7 @@ class ScTweaksSettingsNode(
             onBackClick = ::navigateUp,
             onOpenPrefScreen = this::navigateToScTweaks,
             handleScPrefAction = this::handleScPrefAction,
+            appDataStore = appDataStore,
         )
     }
 

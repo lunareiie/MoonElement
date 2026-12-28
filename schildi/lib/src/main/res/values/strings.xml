@@ -240,4 +240,9 @@
     <string name="sc_pref_my_font_title">Font</string>
     <string name="sc_pref_my_font_file_title">Choose font file</string>
     <string name="sc_pref_my_font_file_summary">Use a .ttf or .otf file from your phone</string>
+    <string name="sc_pref_category_backup">Backup</string>
+    <string name="sc_pref_export_settings_title">Export settings</string>
+    <string name="sc_pref_export_settings_summary">Save your app settings, colours and font to a file</string>
+    <string name="sc_pref_import_settings_title">Import settings</string>
+    <string name="sc_pref_import_settings_summary">Replace your current settings with a saved file</string>
 </resources>

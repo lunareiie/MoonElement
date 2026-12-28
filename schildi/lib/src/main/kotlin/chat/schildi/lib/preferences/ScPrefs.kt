@@ -19,6 +19,8 @@ object ScPrefs {
     val SC_USER_CHANGED_SETTINGS = ScActionablePref("SC_USER_CHANGED_SETTINGS", R.string.sc_pref_user_changed_prefs_title, R.string.sc_pref_user_changed_prefs_summary)
     val SC_DEV_QUICK_OPTIONS = ScBoolPref("SC_DEV_QUICK_OPTIONS", false, R.string.sc_pref_dev_quick_options, authorsChoice = true)
     val READ_MARKER_DEBUG = ScBoolPref("READ_MARKER_DEBUG", false, R.string.sc_pref_debug_read_marker, authorsChoice = true, upstreamChoice = false)
+    val SC_EXPORT_SETTINGS = ScActionablePref("SC_EXPORT_SETTINGS", R.string.sc_pref_export_settings_title, R.string.sc_pref_export_settings_summary)
+    val SC_IMPORT_SETTINGS = ScActionablePref("SC_IMPORT_SETTINGS", R.string.sc_pref_import_settings_title, R.string.sc_pref_import_settings_summary)
     val SC_RESTORE_DEFAULTS = ScActionablePref("SC_RESTORE_DEFAULTS", R.string.sc_pref_restore_defaults, dependencies = SC_DANGER_ZONE.asDependencies())
     val SC_RESTORE_ADVANCED_THEME_DEFAULTS = ScActionablePref("SC_RESTORE_ADVANCED_THEME_DEFAULTS", R.string.sc_pref_restore_defaults)
     val SC_RESTORE_UPSTREAM = ScActionablePref("SC_RESTORE_UPSTREAM", R.string.sc_pref_restore_element, dependencies = SC_DANGER_ZONE.asDependencies())
@@ -283,6 +285,10 @@ object ScPrefs {
                 SYNC_READ_RECEIPT_AND_MARKER,
                 MARK_READ_REQUIRES_SEEN_UNREAD_LINE,
             )),
+        )),
+        ScPrefCategory(R.string.sc_pref_category_backup, null, listOf(
+            SC_EXPORT_SETTINGS,
+            SC_IMPORT_SETTINGS,
         )),
         ScPrefCategory(R.string.sc_pref_category_debug_infos, null, listOf(
             SC_USER_CHANGED_SETTINGS,

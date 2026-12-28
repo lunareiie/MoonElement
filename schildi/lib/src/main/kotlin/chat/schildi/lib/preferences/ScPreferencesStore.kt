@@ -40,6 +40,8 @@ interface ScPreferencesStore {
     fun <T>getCachedOrDefaultValue(scPref: ScPref<T>): T
     suspend fun reset()
     suspend fun prefetch()
+    // Raw access for settings export and import
+    val dataStore: DataStore<Preferences>? get() = null
 
     fun <T> combinedSettingFlow(transform: ((ScPref<*>) -> Any?) -> T): Flow<T> = combinedSettingValueAndEnabledFlow { getPref, _ ->
         transform(getPref)
@@ -59,6 +61,7 @@ class DefaultScPreferencesStore(
     @ApplicationContext context: Context,
 ) : ScPreferencesStore {
     private val store = context.scPrefDataStore
+    override val dataStore: DataStore<Preferences> get() = store
 
     // When listening to the settings flow, we want an appropriate initial value
     private val settingsCache = mutableMapOf<String, Any>()

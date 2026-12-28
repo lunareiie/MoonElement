@@ -39,6 +39,8 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import chat.schildi.components.preferences.AutoRendered
 import chat.schildi.components.preferences.Rendered
 import chat.schildi.lib.preferences.AbstractScPref
@@ -66,7 +68,9 @@ fun ScTweaksSettingsView(
     onOpenPrefScreen: (ScPrefScreen) -> Unit,
     handleScPrefAction: (String) -> Unit,
     modifier: Modifier = Modifier,
+    appDataStore: DataStore<Preferences>? = null,
 ) {
+    val backup = rememberSettingsBackupActions(appDataStore)
     val showPushInfoDialog = remember { mutableStateOf(false) }
     PushInfoDialog(state.pushInfo, showPushInfoDialog)
     val showUserChangedSettings = remember { mutableStateOf(false) }
@@ -82,6 +86,8 @@ fun ScTweaksSettingsView(
             onOpenPrefScreen = onOpenPrefScreen,
             handleScPrefAction = { key ->
                 when (key) {
+                    ScPrefs.SC_EXPORT_SETTINGS.key -> backup.export()
+                    ScPrefs.SC_IMPORT_SETTINGS.key -> backup.import()
                     ScPrefs.SC_PUSH_INFO.key -> showPushInfoDialog.value = true
                     ScPrefs.SC_USER_CHANGED_SETTINGS.key -> showUserChangedSettings.value = true
                     else -> handleScPrefAction(key)
