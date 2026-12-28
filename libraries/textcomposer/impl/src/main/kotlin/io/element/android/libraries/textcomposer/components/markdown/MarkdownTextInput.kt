@@ -19,6 +19,7 @@ import android.view.View
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
@@ -32,6 +33,7 @@ import androidx.core.widget.addTextChangedListener
 import io.element.android.compound.theme.ElementTheme
 import io.element.android.libraries.designsystem.preview.ElementPreview
 import io.element.android.libraries.designsystem.preview.PreviewsDayNight
+import io.element.android.libraries.designsystem.text.rememberTypeface
 import io.element.android.libraries.testtags.TestTags
 import io.element.android.libraries.textcomposer.ElementRichTextEditorStyle
 import io.element.android.libraries.textcomposer.mentions.LocalMentionSpanUpdater
@@ -80,6 +82,8 @@ fun MarkdownTextInput(
     }
 
     val mentionSpanUpdater = LocalMentionSpanUpdater.current
+    // applyStyleInCompose() doesn't set the font, so resolve it here
+    val typeface by ElementTheme.typography.fontBodyLgRegular.rememberTypeface()
 
     AndroidView(
         modifier = Modifier
@@ -133,6 +137,7 @@ fun MarkdownTextInput(
         update = { editText ->
             editText.contentDescription = placeholder
             editText.applyStyleInCompose(richTextEditorStyle)
+            editText.typeface = typeface
             editText.onEnterKeyListener = {
                 onSendMessage()
                 true

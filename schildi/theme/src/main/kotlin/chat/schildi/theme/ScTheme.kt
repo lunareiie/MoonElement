@@ -1,6 +1,5 @@
 package chat.schildi.theme
 
-import androidx.compose.material3.Typography
 import androidx.compose.ui.text.font.FontFamily
 import android.graphics.Typeface
 import java.io.File
@@ -10,7 +9,6 @@ import androidx.activity.compose.LocalActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -125,11 +123,11 @@ fun ScTheme(
     val myFontVersion = ScPrefs.MY_FONT_FILE_VERSION.value()
     val context = LocalContext.current
     val myFont = remember(myFontName, myFontVersion) {
-        when (myFontName) {
-            "default" -> null
-            // Falls back to the default font if there's no readable file
-            "file" -> runCatching { FontFamily(Typeface.createFromFile(File(context.filesDir, "my_font"))) }.getOrNull()
-            else -> FontFamily(Typeface.create(myFontName, Typeface.NORMAL))
+        // Falls back to the default font if there's no readable file
+        if (myFontName == "file") {
+            runCatching { FontFamily(Typeface.createFromFile(File(context.filesDir, "my_font"))) }.getOrNull()
+        } else {
+            null
         }
     }
     // ElTypographyTokens is what screens have been getting so far, so keep it as the default
@@ -226,15 +224,14 @@ fun ForcedDarkScTheme(
     lightStatusBar: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val colorScheme = MaterialTheme.colorScheme
     val wasDarkTheme = !ElementTheme.colors.isLight
     val activity = LocalActivity.current as? ComponentActivity
     DisposableEffect(Unit) {
         onDispose {
             activity?.enableEdgeToEdge(
                 statusBarStyle = SystemBarStyle.auto(
-                    lightScrim = colorScheme.background.toArgb(),
-                    darkScrim = colorScheme.background.toArgb(),
+                    lightScrim = Color.Transparent.toArgb(),
+                    darkScrim = Color.Transparent.toArgb(),
                 ),
                 navigationBarStyle = if (wasDarkTheme) {
                     SystemBarStyle.dark(Color.Transparent.toArgb())

@@ -31,10 +31,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
@@ -47,7 +49,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -267,9 +273,28 @@ fun MessagesView(
     // keyboard, e.g. the picker's own search, the picker is laid out above the keyboard the same way any other content is.
     val emojiPickerReplacesKeyboard = isEmojiPickerShown &&
         (state.composerState.textEditorState.hasFocus() || !isImeVisible)
+    // The padding below keeps content clear of the system bars, so colour the areas behind them to match their neighbours
+    val statusBarInsets = WindowInsets.statusBars
+    val navigationBarInsets = WindowInsets.navigationBars
+    val statusBarColor = ScTheme.exposures.appBarBg ?: MaterialTheme.colorScheme.surface
+    val showsCantSendBanner = state.successorRoom == null && !state.userEventPermissions.canSendMessage
+    val navigationBarColor = if (showsCantSendBanner) {
+        ScTheme.exposures.composerBlockBg ?: ElementTheme.colors.bgSubtleSecondary
+    } else {
+        Color.Transparent
+    }
     ExpandableBottomSheetLayout(
         modifier = modifier
             .fillMaxSize()
+            .drawBehind {
+                drawRect(statusBarColor, size = Size(size.width, statusBarInsets.getTop(this).toFloat()))
+                val navigationBarHeight = navigationBarInsets.getBottom(this).toFloat()
+                drawRect(
+                    color = navigationBarColor,
+                    topLeft = Offset(0f, size.height - navigationBarHeight),
+                    size = Size(size.width, navigationBarHeight),
+                )
+            }
             .then(
                 if (emojiPickerReplacesKeyboard) {
                     // The emoji picker substitutes for the keyboard: keyboard insets stay unapplied so the layout remains

@@ -150,7 +150,7 @@ object ScPrefs {
     val MY_FONT = ScStringListPref(
         "MY_FONT",
         "default",
-        arrayOf("default", "sans-serif-condensed", "serif", "monospace", "casual", "cursive", "file"),
+        arrayOf("default", "file"),
         R.array.sc_my_font_names,
         null,
         R.string.sc_pref_my_font_title,

@@ -12,7 +12,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.LocalActivity
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.graphics.Color
@@ -29,15 +28,14 @@ fun ForcedDarkElementTheme(
     lightStatusBar: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val colorScheme = MaterialTheme.colorScheme
     val wasDarkTheme = !ElementTheme.colors.isLight
     val activity = LocalActivity.current as? ComponentActivity
     DisposableEffect(Unit) {
         onDispose {
             activity?.enableEdgeToEdge(
                 statusBarStyle = SystemBarStyle.auto(
-                    lightScrim = colorScheme.background.toArgb(),
-                    darkScrim = colorScheme.background.toArgb(),
+                    lightScrim = Color.Transparent.toArgb(),
+                    darkScrim = Color.Transparent.toArgb(),
                 ),
                 navigationBarStyle = if (wasDarkTheme) {
                     SystemBarStyle.dark(Color.Transparent.toArgb())

@@ -27,6 +27,8 @@ object ElementRichTextEditorStyle {
         val baseStyle = common()
         return baseStyle.copy(
             text = baseStyle.text.copy(
+                // Includes the custom font, if one is chosen
+                fontFamily = ElementTheme.typography.fontBodyLgRegular.fontFamily,
                 color = if (hasFocus) {
                     ElementTheme.colors.textPrimary
                 } else {

@@ -36,7 +36,6 @@ import androidx.compose.ui.unit.dp
 import io.element.android.compound.annotations.CoreColorToken
 import io.element.android.compound.tokens.compoundTypography
 import io.element.android.compound.tokens.generated.SemanticColors
-import io.element.android.compound.tokens.generated.TypographyTokens
 import io.element.android.compound.tokens.generated.compoundColorsDark
 import io.element.android.compound.tokens.generated.compoundColorsLight
 import io.element.android.compound.tokens.generated.internal.DarkColorTokens
@@ -145,25 +144,14 @@ fun ElementTheme(
         else -> materialColorsLight
     }
 
-    val statusBarColorScheme = if (dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val context = LocalContext.current
-        if (lightStatusBar) {
-            dynamicDarkColorScheme(context)
-        } else {
-            dynamicLightColorScheme(context)
-        }
-    } else {
-        colorScheme
-    }
-
     if (applySystemBarsUpdate) {
         val activity = LocalActivity.current as? ComponentActivity
-        LaunchedEffect(statusBarColorScheme, theme, lightStatusBar) {
+        LaunchedEffect(theme, lightStatusBar) {
             activity?.enableEdgeToEdge(
-                // For Status bar use the background color of the app
+                // Keep the status bar transparent, so it takes the color of whatever is drawn behind it
                 statusBarStyle = SystemBarStyle.auto(
-                    lightScrim = statusBarColorScheme.background.toArgb(),
-                    darkScrim = statusBarColorScheme.background.toArgb(),
+                    lightScrim = Color.Transparent.toArgb(),
+                    darkScrim = Color.Transparent.toArgb(),
                     detectDarkMode = { !lightStatusBar }
                 ),
                 // For Navigation bar use a transparent color so the content can be seen through it
