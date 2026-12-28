@@ -89,6 +89,14 @@ import kotlin.math.absoluteValue
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.zIndex
+
 
 @Composable
 fun SpacesPager(
@@ -308,24 +316,31 @@ private fun ColumnScope.SpacesPager(
     val selectedTabRendered = selectedTab.correctDownIfNot(allowAllRooms)
     ScrollableTabRow(
         selectedTabIndex = selectedTabRendered,
-        edgePadding = 0.dp,
+        edgePadding = 6.dp,
         minTabWidth = 0.dp,
-        containerColor = ScTheme.exposures.spaceBarBg ?: TabRowDefaults.primaryContainerColor,
+        containerColor = ScTheme.exposures.spaceBarBg ?: ElementTheme.colors.bgSubtleSecondary,
         divider = {},
         indicator = { tabPositions ->
             Box(
                 Modifier
+                    .zIndex(-1f) // draw behind the icons and labels
                     .tabIndicatorOffset(tabPositions.getOrNull(selectedTabRendered) ?: tabPositions[0])
                     .fillMaxWidth()
-                    .padding(horizontal = 4.dp)
-                    .height(3.dp)
-                    .background(color = tabIndicatorColor, shape = RoundedCornerShape(1.5.dp))
+                    .fillMaxHeight()
+                    .padding(horizontal = 2.dp, vertical = 5.dp)
+                    .background(color = tabIndicatorColor.copy(alpha = 0.16f), shape = CircleShape)
             )
         },
-        modifier = Modifier.onGloballyPositioned {
-            thisSpaceBarHeight.intValue = it.size.height
-            onSpaceBarHeightUpdate()
-        },
+        modifier = Modifier
+            // Measured before the padding, so the reported height includes the margins
+            .onGloballyPositioned {
+                thisSpaceBarHeight.intValue = it.size.height
+                onSpaceBarHeightUpdate()
+            }
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+            .shadow(elevation = 6.dp, shape = CircleShape)
+            .clip(CircleShape)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f), CircleShape),
     ) {
         if (allowAllRooms) {
             if (defaultSpace != null) {
@@ -434,7 +449,7 @@ private fun SpaceTabText(text: String, selected: Boolean, expandable: Boolean, c
         }
         Text(
             text = text,
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.labelMedium,
             color = color,
             modifier = Modifier.widthIn(max = 192.dp),
             maxLines = 1,
@@ -470,29 +485,20 @@ private fun AbstractSpaceTab(
     onClick: () -> Unit,
     icon: @Composable () -> Unit,
 ) {
-    if (compact) {
-        Box(
-            Modifier
-                .clickable(onClick = onClick)
-                .padding(vertical = 8.dp, horizontal = 16.dp)
-        ) {
+    Column(
+        modifier = Modifier
+            .clip(CircleShape)
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = if (compact) 8.dp else 7.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        if (compact || !collapsed) {
             icon()
-            /*
-            if (expandable) {
-                ExpandableIndicator(
-                    selected && !collapsed,
-                    Modifier.align(Alignment.CenterEnd).offset(14.dp, 0.dp)
-                )
-            }
-             */
         }
-    } else {
-        Tab(
-            text = { SpaceTabText(text, selected, expandable, collapsed) },
-            icon = icon.takeIf { !collapsed },
-            selected = selected,
-            onClick = onClick,
-        )
+        if (!compact) {
+            SpaceTabText(text, selected, expandable, collapsed)
+        }
     }
 }
 
@@ -610,7 +616,7 @@ private fun UnreadCountBox(unreadCounts: SpaceUnreadCountsDataSource.SpaceUnread
         content()
         Box(
             modifier = Modifier
-                .offset(offset, -offset)
+                .offset(offset, -offset / 4)
                 .let {
                     if (outlinedBadge)
                         it
