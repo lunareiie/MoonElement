@@ -1,5 +1,6 @@
 package chat.schildi.features.home.spaces
 
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.DecayAnimationSpec
 import androidx.compose.animation.core.calculateTargetValue
@@ -310,6 +311,7 @@ private fun ColumnScope.SpacesPager(
         edgePadding = 0.dp,
         minTabWidth = 0.dp,
         containerColor = ScTheme.exposures.spaceBarBg ?: TabRowDefaults.primaryContainerColor,
+        divider = {},
         indicator = { tabPositions ->
             Box(
                 Modifier
@@ -583,7 +585,7 @@ private fun UnreadCountBox(unreadCounts: SpaceUnreadCountsDataSource.SpaceUnread
     when {
         unreadCounts.notifiedMessages > 0 -> {
             count = if (countChats) unreadCounts.notifiedChats else unreadCounts.notifiedMessages
-            badgeColor = if (unreadCounts.mentionedMessages > 0) ElementTheme.colors.bgCriticalPrimary else ElementTheme.colors.textActionAccent
+            badgeColor = if (unreadCounts.mentionedMessages > 0) ElementTheme.colors.bgCriticalPrimary else ScTheme.unmutedBadge
         }
         unreadCounts.mentionedMessages > 0 -> {
             count = if (countChats) unreadCounts.mentionedChats else unreadCounts.mentionedMessages
@@ -591,12 +593,12 @@ private fun UnreadCountBox(unreadCounts: SpaceUnreadCountsDataSource.SpaceUnread
         }
         unreadCounts.markedUnreadChats > 0 -> {
             count = unreadCounts.markedUnreadChats
-            badgeColor = ElementTheme.colors.textActionAccent
+            badgeColor = ScTheme.unmutedBadge
             outlinedBadge = true
         }
         unreadCounts.unreadMessages > 0 && ScPrefs.RENDER_SILENT_UNREAD.value() -> {
             count = if (countChats) unreadCounts.unreadChats else unreadCounts.unreadMessages
-            badgeColor = ScTheme.exposures.unreadBadgeColor
+            badgeColor = ScTheme.mutedBadge
         }
         else -> {
             // No badge to show
@@ -622,7 +624,7 @@ private fun UnreadCountBox(unreadCounts: SpaceUnreadCountsDataSource.SpaceUnread
         ) {
             Text(
                 text = formatUnreadCount(count),
-                color = if (outlinedBadge) badgeColor else ScTheme.exposures.colorOnAccent,
+                color = if (outlinedBadge) badgeColor else if (badgeColor.luminance() > 0.18f) Color.Black else Color.White,
                 style = MaterialTheme.typography.labelSmall,
                 maxLines = 1,
                 textAlign = TextAlign.Center,

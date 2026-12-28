@@ -75,6 +75,24 @@ fun resolveColorRenderedThemeDefault(key: String): Color? {
         ScPrefs.BUBBLE_BG_DARK_OUTGOING.sKey -> resolveColorPrefInTheme(darkTheme = true) {
             ScTheme.exposures.bubbleBgOutgoing ?: ElementTheme.colors.messageFromMeBackground
         }
+        ScPrefs.MY_BACKGROUND.sKey -> resolveColorPrefInTheme(darkTheme = true) {
+            ElementTheme.colors.bgCanvasDefault
+        }
+        ScPrefs.MY_SECONDARY.sKey -> resolveColorPrefInTheme(darkTheme = true) {
+            ElementTheme.colors.bgSubtlePrimary
+        }
+        ScPrefs.MY_ACCENT.sKey -> resolveColorPrefInTheme(darkTheme = true) {
+            ElementTheme.colors.textActionAccent
+        }
+        ScPrefs.MY_TEXT.sKey -> resolveColorPrefInTheme(darkTheme = true) {
+            ElementTheme.colors.textPrimary
+        }
+        ScPrefs.MY_BADGE_UNMUTED.sKey -> resolveColorPrefInTheme(darkTheme = true) {
+            ScTheme.unmutedBadge
+        }
+        ScPrefs.MY_BADGE_MUTED.sKey -> resolveColorPrefInTheme(darkTheme = true) {
+            ScTheme.mutedBadge
+        }
         else -> null
     }
 }

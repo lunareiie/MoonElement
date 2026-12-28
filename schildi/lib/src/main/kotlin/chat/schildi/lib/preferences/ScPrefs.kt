@@ -134,6 +134,26 @@ object ScPrefs {
     val BUBBLE_BG_DARK_OUTGOING = ScColorPref("BUBBLE_BG_DARK_OUTGOING", R.string.sc_pref_bubble_color_outgoing_title)
     val BUBBLE_BG_DARK_INCOMING = ScColorPref("BUBBLE_BG_DARK_INCOMING", R.string.sc_pref_bubble_color_incoming_title)
 
+    // My own app colors (dark theme)
+    val MY_BACKGROUND = ScColorPref("MY_BACKGROUND", R.string.sc_pref_my_background_title)
+    val MY_SECONDARY = ScColorPref("MY_SECONDARY", R.string.sc_pref_my_secondary_title)
+    val MY_ACCENT = ScColorPref("MY_ACCENT", R.string.sc_pref_my_accent_title)
+
+    val MY_TEXT = ScColorPref("MY_TEXT", R.string.sc_pref_my_text_title)
+    val MY_BADGE_UNMUTED = ScColorPref("MY_BADGE_UNMUTED", R.string.sc_pref_my_badge_unmuted_title)
+    val MY_BADGE_MUTED = ScColorPref("MY_BADGE_MUTED", R.string.sc_pref_my_badge_muted_title)
+    // Button that opens the file picker, and a counter so a newly picked file gets reloaded
+    val MY_FONT_FILE = ScActionablePref("MY_FONT_FILE", R.string.sc_pref_my_font_file_title, R.string.sc_pref_my_font_file_summary)
+    val MY_FONT_FILE_VERSION = ScIntPref("MY_FONT_FILE_VERSION", 0, R.string.sc_pref_my_font_file_title)
+    val MY_FONT = ScStringListPref(
+        "MY_FONT",
+        "default",
+        arrayOf("default", "sans-serif-condensed", "serif", "monospace", "casual", "cursive", "file"),
+        R.array.sc_my_font_names,
+        null,
+        R.string.sc_pref_my_font_title,
+    )
+
     // Tests to be removed before release
     /*
     val SC_TEST = ScStringListPref("TEST", "b", arrayOf("a", "b", "c"), arrayOf("A", "B", "C"), null, R.string.test)
@@ -150,6 +170,12 @@ object ScPrefs {
             ScPrefCategory(R.string.sc_theme_category_dark, null, listOf(
                 BUBBLE_BG_DARK_INCOMING,
                 BUBBLE_BG_DARK_OUTGOING,
+                MY_BACKGROUND,
+                MY_SECONDARY,
+                MY_ACCENT,
+                MY_TEXT,
+                MY_BADGE_UNMUTED,
+                MY_BADGE_MUTED,
             )),
         )
     )
@@ -159,6 +185,8 @@ object ScPrefs {
             ScPrefCategory(R.string.sc_pref_category_general_appearance, null, listOf(
                 BLACK_THEME,
                 EL_TYPOGRAPHY,
+                MY_FONT,
+                MY_FONT_FILE,
                 TWO_INITIALS_AVATAR_FALLBACK,
                 ScPrefScreen(R.string.sc_pref_screen_advanced_theming_title, R.string.sc_pref_screen_advanced_theming_summary, listOf(
                     SC_RESTORE_ADVANCED_THEME_DEFAULTS,

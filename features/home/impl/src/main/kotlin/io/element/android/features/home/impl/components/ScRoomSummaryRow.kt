@@ -17,6 +17,7 @@
 
 package io.element.android.features.home.impl.components
 
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -340,7 +341,7 @@ private fun ScUnreadCounter(room: RoomListRoomSummary, isInviteSeen: Boolean) {
         }
         notificationCount > 0 -> {
             count = formatUnreadCount(notificationCount, underestimate)
-            badgeColor = if (highlightCount > 0) ElementTheme.colors.bgCriticalPrimary else ElementTheme.colors.textActionAccent
+            badgeColor = if (highlightCount > 0) ElementTheme.colors.bgCriticalPrimary else ScTheme.unmutedBadge
         }
         highlightCount > 0 -> {
             count = formatUnreadCount(highlightCount, underestimate)
@@ -348,16 +349,16 @@ private fun ScUnreadCounter(room: RoomListRoomSummary, isInviteSeen: Boolean) {
         }
         room.isMarkedUnread -> {
             count = "!"
-            badgeColor = ElementTheme.colors.textActionAccent
+            badgeColor = ScTheme.unmutedBadge
             outlinedBadge = true
         }
         unreadCount > 0 -> {
             count = formatUnreadCount(unreadCount, underestimate)
-            badgeColor = ScTheme.exposures.unreadBadgeColor
+            badgeColor = ScTheme.mutedBadge
         }
         underestimate -> {
             count = "?"
-            badgeColor = ScTheme.exposures.unreadBadgeColor
+            badgeColor = ScTheme.mutedBadge
         }
         else -> {
             // No badge to show
@@ -376,7 +377,7 @@ private fun ScUnreadCounter(room: RoomListRoomSummary, isInviteSeen: Boolean) {
     ) {
         Text(
             text = count,
-            color = if (outlinedBadge) badgeColor else ScTheme.exposures.colorOnAccent,
+            color = if (outlinedBadge) badgeColor else if (badgeColor.luminance() > 0.18f) Color.Black else Color.White,
             style = MaterialTheme.typography.bodySmall.let { if (outlinedBadge) it.copy(fontWeight = FontWeight.Bold) else it },
             maxLines = 1,
             textAlign = TextAlign.Center,

@@ -1,5 +1,14 @@
 package chat.schildi.components.preferences
 
+import java.io.File
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import chat.schildi.lib.preferences.ScPrefs
+import androidx.compose.ui.platform.LocalContext
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.rememberLauncherForActivityResult
+import android.widget.Toast
+import android.graphics.Typeface
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.slideInVertically
@@ -169,6 +178,7 @@ fun ScActionablePref.Rendered(
     handleAction: (String) -> Unit
 ) {
     val enabled = LocalScPreferencesStore.current.enabledState(this).value
+    val pickFontFile = if (key == ScPrefs.MY_FONT_FILE.key) rememberFontFilePicker() else null
     ListItem(
         content = {
             Text(stringResource(id = titleRes))
@@ -178,11 +188,43 @@ fun ScActionablePref.Rendered(
         },
         onClick = {
             if (enabled) {
-                handleAction(key)
+                if (pickFontFile != null) pickFontFile() else handleAction(key)
             }
         },
         enabled = enabled,
     )
+}
+
+@Composable
+private fun rememberFontFilePicker(): () -> Unit {
+    val context = LocalContext.current
+    val store = LocalScPreferencesStore.current
+    val scope = rememberCoroutineScope()
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            // Keep our own copy, so the font still works if the original is moved or deleted
+            val ok = withContext(Dispatchers.IO) {
+                runCatching {
+                    val tmp = File(context.filesDir, "my_font.tmp")
+                    requireNotNull(context.contentResolver.openInputStream(uri)).use { input ->
+                        tmp.outputStream().use { input.copyTo(it) }
+                    }
+                    // Throws or returns the default if this isn't a font
+                    check(Typeface.createFromFile(tmp) != Typeface.DEFAULT)
+                    check(tmp.renameTo(File(context.filesDir, "my_font")))
+                }.onFailure { Timber.e(it, "Could not load font file") }.isSuccess
+            }
+            if (ok) {
+                store.setSetting(ScPrefs.MY_FONT_FILE_VERSION, store.getSetting(ScPrefs.MY_FONT_FILE_VERSION) + 1)
+                store.setSetting(ScPrefs.MY_FONT, "file")
+            } else {
+                Toast.makeText(context, "That file couldn't be loaded as a font", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+    // Font files are often reported with generic types, so allow any file
+    return { launcher.launch(arrayOf("*/*")) }
 }
 
 @Composable

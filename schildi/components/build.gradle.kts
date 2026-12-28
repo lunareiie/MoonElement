@@ -12,4 +12,5 @@ dependencies {
     implementation(projects.libraries.designsystem)
     implementation(projects.libraries.uiStrings)
     implementation(libs.colorpicker)
+    implementation(libs.androidx.activity.compose)
 }

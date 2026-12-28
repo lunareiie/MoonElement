@@ -240,31 +240,31 @@ android {
             dimension = "sc-variant"
             applicationId = "chat.schildi.android"
             isDefault = true
-            resValue("string", "sc_app_name", "SchildiChat Next")
-            resValue("string", "sc_app_name_launcher", "SchildiNext")
+            resValue("string", "sc_app_name", "Element Moon")
+            resValue("string", "sc_app_name_launcher", "Element Moon")
         }
         create("beta") {
             dimension = "sc-variant"
             applicationId = "chat.schildi.next"
-            resValue("string", "sc_app_name", "SchildiChat Next (Beta)")
-            resValue("string", "sc_app_name_launcher", "SchildiNext β")
+            resValue("string", "sc_app_name", "Element Moon (Beta)")
+            resValue("string", "sc_app_name_launcher", "Element Moon β")
         }
         create("internal") {
             dimension = "sc-variant"
             applicationId = "chat.schildi.next.internal"
-            resValue("string", "sc_app_name", "SchildiChat Next (Internal)")
-            resValue("string", "sc_app_name_launcher", "SchildiNext[i]")
+            resValue("string", "sc_app_name", "Element Moon")
+            resValue("string", "sc_app_name_launcher", "Element Moon")
         }
     }
     // Build types to override some more upstream values
     buildTypes {
         named("debug") {
-            resValue("string", "app_name", "SchildiChat Next dbg")
+            resValue("string", "app_name", "Element Moon dbg")
             buildConfigField("String", "SC_VERSION_MAIN", "\"$scVersionMain\"")
             buildConfigField("String", "SC_VERSION_ELEMENT", "\"${Versions.VERSION_NAME}\"")
         }
         named("release") {
-            resValue("string", "app_name", "SchildiChat Next")
+            resValue("string", "app_name", "Element Moon")
             buildConfigField("String", "SC_VERSION_MAIN", "\"$scVersionMain\"")
             buildConfigField("String", "SC_VERSION_ELEMENT", "\"${Versions.VERSION_NAME}\"")
         }

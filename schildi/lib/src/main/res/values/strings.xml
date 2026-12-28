@@ -5,7 +5,7 @@
     <string name="sc_action_low_priority">Low priority</string>
 
     <!-- Onboarding -->
-    <string name="sc_onboarding_welcome_title">Welcome to SchildiChat</string>
+    <string name="sc_onboarding_welcome_title">Welcome to Element Moon</string>
     <string name="sc_onboarding_welcome_summary">Bringing turtles into the Matrix</string>
 
     <!-- SchildiChat settings -->
@@ -231,4 +231,13 @@
     <string name="sc_notification_lookup_failure_summary">Failed to look up message for notification</string>
     <string name="sc_bg_notification_channel">Background service</string>
     <string name="sc_push_failure_notification_channel">Notification failures</string>
+    <string name="sc_pref_my_background_title">App background</string>
+    <string name="sc_pref_my_secondary_title">Secondary color</string>
+    <string name="sc_pref_my_accent_title">Accent color</string>
+    <string name="sc_pref_my_text_title">Text color</string>
+    <string name="sc_pref_my_badge_unmuted_title">Unread dot (unmuted)</string>
+    <string name="sc_pref_my_badge_muted_title">Unread dot (muted)</string>
+    <string name="sc_pref_my_font_title">Font</string>
+    <string name="sc_pref_my_font_file_title">Choose font file</string>
+    <string name="sc_pref_my_font_file_summary">Use a .ttf or .otf file from your phone</string>
 </resources>
